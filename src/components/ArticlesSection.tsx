@@ -63,49 +63,66 @@ export default function ArticlesSection() {
             <div
               key={art.id}
               onClick={() => setSelectedArticle(art)}
-              className="group cursor-pointer relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/40 p-6 md:p-8 backdrop-blur-xl transition-all hover:-translate-y-2 hover:border-purple-500/40 hover:shadow-[0_10px_30px_rgba(168,85,247,0.15)]"
+              className="group cursor-pointer relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-zinc-950/40 backdrop-blur-xl transition-all hover:-translate-y-2 hover:border-purple-500/40 hover:shadow-[0_10px_30px_rgba(168,85,247,0.15)]"
             >
-              <div>
-                {/* Upper Meta */}
-                <div className="flex items-center justify-between mb-6">
-                  <span className="rounded-lg bg-purple-900/40 border border-purple-500/30 px-2.5 py-1 text-[10px] font-mono font-bold text-purple-200 uppercase">
-                    {art.category}
-                  </span>
-                  
-                  <button
-                    onClick={(e) => toggleReadStatus(art.id, e)}
-                    className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-mono font-bold border transition-all ${
-                      isRead 
-                        ? 'bg-green-500/20 text-green-300 border-green-500/40' 
-                        : 'bg-white/5 text-zinc-500 border-white/5 hover:border-white/10 hover:text-zinc-300'
-                    }`}
-                    title={isRead ? "Mark as unread" : "Mark as read"}
-                  >
-                    <CheckCircle className={`w-3.5 h-3.5 ${isRead ? 'fill-current text-green-400' : ''}`} />
-                    {isRead ? 'Completed' : 'Mark Read'}
-                  </button>
-                </div>
-
-                {/* Article Header */}
-                <h3 className="text-xl font-bold text-white uppercase group-hover:text-purple-300 transition-colors line-clamp-2 leading-snug mb-3">
-                  {art.title}
-                </h3>
-                
-                <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3 mb-6">
-                  {art.excerpt}
-                </p>
+              {/* Card Image */}
+              <div className="relative h-48 w-full overflow-hidden">
+                <img 
+                  src={art.image} 
+                  alt={art.title} 
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  referrerPolicy="no-referrer"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-zinc-950 to-transparent opacity-60" />
+                <span className="absolute top-4 left-4 rounded-lg bg-purple-900/80 border border-purple-500/30 px-2.5 py-1 text-[10px] font-mono font-bold text-purple-200 uppercase backdrop-blur-md">
+                  {art.category}
+                </span>
               </div>
 
-              {/* Lower Author Row */}
-              <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
-                <div className="flex items-center gap-2 text-xs text-zinc-400 font-mono">
-                  <Clock className="w-3.5 h-3.5 text-purple-400" />
-                  <span>{art.readTime}</span>
+              <div className="p-6 md:p-8 flex flex-col flex-grow justify-between">
+                <div>
+                  {/* Upper Meta */}
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono text-zinc-400">
+                      <User className="w-3 h-3 text-purple-400" />
+                      <span>{art.author}</span>
+                    </div>
+                    
+                    <button
+                      onClick={(e) => toggleReadStatus(art.id, e)}
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-mono font-bold border transition-all ${
+                        isRead 
+                          ? 'bg-green-500/20 text-green-300 border-green-500/40' 
+                          : 'bg-white/5 text-zinc-500 border-white/5 hover:border-white/10 hover:text-zinc-300'
+                      }`}
+                      title={isRead ? "Mark as unread" : "Mark as read"}
+                    >
+                      <CheckCircle className={`w-3.5 h-3.5 ${isRead ? 'fill-current text-green-400' : ''}`} />
+                      {isRead ? 'Completed' : 'Mark Read'}
+                    </button>
+                  </div>
+
+                  {/* Article Header */}
+                  <h3 className="text-xl font-bold text-white uppercase group-hover:text-purple-300 transition-colors line-clamp-2 leading-snug mb-3">
+                    {art.title}
+                  </h3>
+                  
+                  <p className="text-zinc-400 text-sm leading-relaxed line-clamp-3 mb-6">
+                    {art.excerpt}
+                  </p>
                 </div>
 
-                <div className="flex items-center gap-1 text-xs text-purple-400 font-bold group-hover:translate-x-1 transition-transform">
-                  Read Article
-                  <ArrowUpRight className="w-4 h-4" />
+                {/* Lower Author Row */}
+                <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                  <div className="flex items-center gap-2 text-xs text-zinc-400 font-mono">
+                    <Clock className="w-3.5 h-3.5 text-purple-400" />
+                    <span>{art.readTime}</span>
+                  </div>
+
+                  <div className="flex items-center gap-1 text-xs text-purple-400 font-bold group-hover:translate-x-1 transition-transform">
+                    Read Article
+                    <ArrowUpRight className="w-4 h-4" />
+                  </div>
                 </div>
               </div>
             </div>
@@ -156,6 +173,16 @@ export default function ArticlesSection() {
                 </div>
                 <div>•</div>
                 <div>{selectedArticle.date}</div>
+              </div>
+
+              {/* Article Hero Image */}
+              <div className="w-full h-64 md:h-80 rounded-2xl overflow-hidden mb-8 border border-white/10">
+                <img 
+                  src={selectedArticle.image} 
+                  alt={selectedArticle.title} 
+                  className="w-full h-full object-cover"
+                  referrerPolicy="no-referrer"
+                />
               </div>
 
               {/* Article Content */}

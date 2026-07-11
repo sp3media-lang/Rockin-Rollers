@@ -137,6 +137,9 @@ export default function Footer() {
                 <a href="#rinks" className="hover:text-purple-400 transition-colors uppercase">List of Rinks</a>
               </li>
               <li>
+                <a href="#forum" className="hover:text-purple-400 transition-colors uppercase">Forum</a>
+              </li>
+              <li>
                 <a href="#gallery" className="hover:text-purple-400 transition-colors uppercase">Gallery</a>
               </li>
               <li>

@@ -17,6 +17,7 @@ export interface Article {
   readTime: string;
   author: string;
   date: string;
+  image: string;
 }
 
 export interface GalleryItem {

@@ -1,8 +1,21 @@
 import React, { useState } from 'react';
-import { Flame, Menu, X, Sparkles, Star, Trophy, Heart, CheckCircle2 } from 'lucide-react';
+import { Flame, Menu, X, Sparkles, Star, Trophy, Heart, CheckCircle2, ChevronDown } from 'lucide-react';
+
+interface NavSubItem {
+  label: string;
+  href: string;
+}
+
+interface NavItem {
+  label: string;
+  href: string;
+  children?: NavSubItem[];
+}
 
 export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileNewsOpen, setMobileNewsOpen] = useState(false);
+  const [mobileEventsOpen, setMobileEventsOpen] = useState(false);
   const [showJoinModal, setShowJoinModal] = useState(false);
   const [joined, setJoined] = useState(false);
   const [email, setEmail] = useState('');
@@ -19,14 +32,25 @@ export default function Header() {
     }, 2000);
   };
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { label: 'Home', href: '#' },
-    { label: 'News', href: '#news' },
-    { label: 'Articles', href: '#articles' },
-    { label: 'Events', href: '#events' },
+    { 
+      label: 'News', 
+      href: '#news',
+      children: [
+        { label: 'Articles', href: '#articles' },
+        { label: 'Gallery', href: '#gallery' },
+      ]
+    },
+    { 
+      label: 'Events', 
+      href: '#events',
+      children: [
+        { label: 'List Of Rinks', href: '#rinks' },
+      ]
+    },
     { label: 'Tutorials', href: '#articles' },
-    { label: 'List Of Rinks', href: '#rinks' },
-    { label: 'Gallery', href: '#gallery' },
+    { label: 'Forum', href: '#forum' },
     { label: 'Contact', href: '#contact' },
   ];
 
@@ -51,15 +75,45 @@ export default function Header() {
 
         {/* Links - Desktop */}
         <div className="hidden md:flex items-center gap-8">
-          {navItems.map((item) => (
-            <a
-              key={item.label}
-              href={item.href}
-              className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-purple-400 after:transition-all hover:after:w-full"
-            >
-              {item.label}
-            </a>
-          ))}
+          {navItems.map((item) => {
+            if (item.children) {
+              return (
+                <div key={item.label} className="relative group py-1">
+                  <a
+                    href={item.href}
+                    className="flex items-center gap-1 text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors relative"
+                  >
+                    {item.label}
+                    <ChevronDown className="h-3 w-3 transition-transform duration-200 group-hover:rotate-180 text-zinc-500 group-hover:text-white" />
+                  </a>
+                  {/* Dropdown Menu Bridge & Container */}
+                  <div className="absolute top-full left-1/2 -translate-x-1/2 pt-2 hidden group-hover:block z-50">
+                    <div className="bg-zinc-950/95 border border-white/10 rounded-2xl py-2 px-1 w-44 backdrop-blur-xl shadow-2xl">
+                      {item.children.map((subItem) => (
+                        <a
+                          key={subItem.label}
+                          href={subItem.href}
+                          className="block px-4 py-2 text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white hover:bg-white/5 rounded-xl transition-all"
+                        >
+                          {subItem.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white transition-colors relative py-1 after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-purple-400 after:transition-all hover:after:w-full"
+              >
+                {item.label}
+              </a>
+            );
+          })}
         </div>
 
         {/* CTA Button */}
@@ -87,16 +141,60 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="fixed inset-x-0 top-24 z-40 mx-auto w-[92%] rounded-3xl border border-white/10 bg-zinc-950/95 p-6 backdrop-blur-2xl md:hidden animate-fade-in shadow-2xl">
           <div className="flex flex-col gap-4">
-            {navItems.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white py-2 border-b border-white/5"
-              >
-                {item.label}
-              </a>
-            ))}
+            {navItems.map((item) => {
+              const hasChildren = !!item.children;
+              const isNews = item.label === 'News';
+              const isEvents = item.label === 'Events';
+              const isOpen = isNews ? mobileNewsOpen : isEvents ? mobileEventsOpen : false;
+              const setIsOpen = isNews ? setMobileNewsOpen : isEvents ? setMobileEventsOpen : () => {};
+
+              if (hasChildren) {
+                return (
+                  <div key={item.label} className="border-b border-white/5 py-1">
+                    <div className="flex items-center justify-between w-full">
+                      <a
+                        href={item.href}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white py-2"
+                      >
+                        {item.label}
+                      </a>
+                      <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        className="p-2 text-zinc-400 hover:text-white focus:outline-none"
+                      >
+                        <ChevronDown className={`h-4 w-4 transition-transform duration-200 ${isOpen ? 'rotate-180 text-purple-400' : ''}`} />
+                      </button>
+                    </div>
+                    {isOpen && (
+                      <div className="pl-4 mt-1 mb-2 space-y-2 border-l border-purple-500/30 animate-fadeIn">
+                        {item.children?.map((subItem) => (
+                          <a
+                            key={subItem.label}
+                            href={subItem.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="block text-xs font-mono font-bold uppercase tracking-wider text-zinc-400 hover:text-white py-1.5"
+                          >
+                            {subItem.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                );
+              }
+
+              return (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="text-sm font-mono font-bold uppercase tracking-wider text-zinc-300 hover:text-white py-2 border-b border-white/5"
+                >
+                  {item.label}
+                </a>
+              );
+            })}
             
             <button
               onClick={() => {

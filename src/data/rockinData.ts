@@ -5,6 +5,9 @@ import discoPartyImg from '../assets/images/roller_disco_party_1783659751286.jpg
 import inlineSkatesImg from '../assets/images/inline_speed_skates_1783660578495.jpg';
 import boardwalkSunsetImg from '../assets/images/boardwalk_sunset_skate_1783660591989.jpg';
 import retroRackImg from '../assets/images/retro_skate_rack_1783660602906.jpg';
+import crossoverBasicsImg from '../assets/images/crossover_basics_guide_1783726453994.jpg';
+import rinkHistoryImg from '../assets/images/rink_history_rock_1783726465329.jpg';
+import skateTuningImg from '../assets/images/skate_tuning_gear_1783726475610.jpg';
 
 import { NewsItem, Article, GalleryItem, ImportantLink, Song } from '../types';
 
@@ -207,7 +210,8 @@ export const INITIAL_ARTICLES: Article[] = [
     category: "Tutorial",
     readTime: "4 min read",
     author: "SkateCaptain Roxy",
-    date: "July 04, 2026"
+    date: "July 04, 2026",
+    image: crossoverBasicsImg
   },
   {
     id: "art-2",
@@ -217,7 +221,8 @@ export const INITIAL_ARTICLES: Article[] = [
     category: "History",
     readTime: "6 min read",
     author: "VibeMaster Chuck",
-    date: "June 20, 2026"
+    date: "June 20, 2026",
+    image: rinkHistoryImg
   },
   {
     id: "art-3",
@@ -227,7 +232,8 @@ export const INITIAL_ARTICLES: Article[] = [
     category: "Gear",
     readTime: "5 min read",
     author: "Metalhead Mike",
-    date: "May 15, 2026"
+    date: "May 15, 2026",
+    image: skateTuningImg
   }
 ];
 

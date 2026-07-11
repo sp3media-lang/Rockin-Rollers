@@ -4,6 +4,7 @@ import SkateRadio from './SkateRadio';
 import NewsSection from './NewsSection';
 import EventsSection from './EventsSection';
 import RinksSection from './RinksSection';
+import ForumSection from './ForumSection';
 import ArticlesSection from './ArticlesSection';
 import GallerySection from './GallerySection';
 import LinksSection from './LinksSection';
@@ -163,6 +164,11 @@ export default function HeroDemo() {
       {/* --- RINKS SECTION --- */}
       <div className="relative">
         <RinksSection />
+      </div>
+
+      {/* --- FORUM SECTION --- */}
+      <div className="relative">
+        <ForumSection />
       </div>
 
       {/* --- MANUALS & ARTICLES SECTION --- */}
